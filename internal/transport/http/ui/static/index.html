@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МИС | Задачи</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">МИС</div>
+      <nav class="menu">
+        <a class="menu-link" href="#">Пациенты</a>
+        <a class="menu-link" href="#">Расписание</a>
+        <a class="menu-link active" href="#">Задачи</a>
+        <a class="menu-link" href="#">Отчеты</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="card form-card">
+        <div class="card-header">
+          <div>
+            <h1>Параметры задачи</h1>
+            <p id="form-subtitle">Создайте новую задачу для персонала</p>
+          </div>
+          <span class="badge" id="mode-badge">Создание</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input type="hidden" id="task-id" />
+
+          <label class="field">
+            <span>Название</span>
+            <input id="title" type="text" maxlength="200" placeholder="Введите краткое название задачи..." required />
+          </label>
+
+          <label class="field">
+            <span>Описание</span>
+            <textarea id="description" rows="4" placeholder="Подробно опишите задачу, действия, пациента и контекст..."></textarea>
+          </label>
+
+          <div class="grid two-cols">
+            <label class="field">
+              <span>Статус</span>
+              <select id="status">
+                <option value="new">Новая</option>
+                <option value="in_progress">В работе</option>
+                <option value="done">Выполнена</option>
+                <option value="cancelled">Отменена</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Срок выполнения (ScheduledAt)</span>
+              <input id="scheduled_at" type="datetime-local" />
+            </label>
+          </div>
+
+          <section class="recurrence-box">
+            <div class="recurrence-title">Настройки повторяемости</div>
+            <div class="grid two-cols">
+              <label class="field">
+                <span>Тип повторения</span>
+                <select id="recurrence_type">
+                  <option value="">Нет</option>
+                  <option value="daily">Ежедневно</option>
+                  <option value="monthly_day">Ежемесячно</option>
+                  <option value="specific_dates">Конкретные даты</option>
+                  <option value="month_parity">Четные / нечетные дни</option>
+                </select>
+              </label>
+
+              <label class="field recurrence-field" id="field-every-n-days">
+                <span>Периодичность (в днях)</span>
+                <input id="every_n_days" type="number" min="1" value="1" />
+              </label>
+
+              <label class="field recurrence-field hidden" id="field-day-of-month">
+                <span>Число месяца</span>
+                <input id="day_of_month" type="number" min="1" max="30" value="1" />
+              </label>
+
+              <label class="field recurrence-field hidden" id="field-parity">
+                <span>Четность дня</span>
+                <select id="parity">
+                  <option value="even">Четные</option>
+                  <option value="odd">Нечетные</option>
+                </select>
+              </label>
+
+              <label class="field recurrence-field hidden" id="field-start-date">
+                <span>Дата начала</span>
+                <input id="start_date" type="date" />
+              </label>
+
+              <label class="field recurrence-field hidden" id="field-end-date">
+                <span>Дата окончания</span>
+                <input id="end_date" type="date" />
+              </label>
+            </div>
+
+            <label class="field recurrence-field hidden" id="field-specific-dates">
+              <span>Конкретные даты</span>
+              <input id="specific_dates" type="text" placeholder="2026-04-10, 2026-04-15, 2026-04-21" />
+            </label>
+          </section>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Создать задачу</button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">Отмена</button>
+          </div>
+          <p id="form-message" class="message"></p>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-header card-header-inline">
+          <div>
+            <h2>Список задач</h2>
+            <p>Шаблоны периодических задач и созданные экземпляры</p>
+          </div>
+          <button class="btn btn-secondary" id="refresh-btn">Обновить</button>
+        </div>
+        <div id="table-message" class="message"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Статус</th>
+                <th>Срок</th>
+                <th>Создана</th>
+                <th class="actions-col">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
